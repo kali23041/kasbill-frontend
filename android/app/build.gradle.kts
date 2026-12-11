@@ -35,7 +35,7 @@ android {
     defaultConfig {
         applicationId = "com.kasbills.kasbill"
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36 // Play requires Android 16 (API 36)
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
@@ -61,11 +61,9 @@ flutter {
 }
 
 dependencies {
-    // Import the Firebase BoM
-    implementation(platform("com.google.firebase:firebase-bom:33.11.0"))
-
-    // Add Firebase Analytics
-    implementation("com.google.firebase:firebase-analytics")
+    // Firebase libraries come with the FlutterFire plugins (firebase_core,
+    // firebase_auth, cloud_firestore, firebase_analytics) at the versions
+    // they are built for; a newer BoM here would override them.
 
     // Required by isCoreLibraryDesugaringEnabled above.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")

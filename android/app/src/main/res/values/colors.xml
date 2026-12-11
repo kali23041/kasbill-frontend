@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The sky blue behind the Friends Laundry hanger. -->
+    <color name="ic_launcher_background">#FF0DAAEE</color>
+</resources>
