@@ -5,6 +5,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../theme.dart';
 import '../../widgets/common.dart';
 import '../data.dart';
+import '../push.dart';
 import '../session.dart';
 import '../support.dart';
 import '../ui.dart';
@@ -213,7 +214,14 @@ class _ChatPageState extends State<ChatPage> {
   bool _sending = false;
 
   @override
+  void initState() {
+    super.initState();
+    Push.openChat = widget.id;
+  }
+
+  @override
   void dispose() {
+    if (Push.openChat == widget.id) Push.openChat = null;
     _text.dispose();
     super.dispose();
   }

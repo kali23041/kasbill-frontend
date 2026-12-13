@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'app/push.dart';
 import 'screens/onboarding.dart';
 import 'theme.dart';
 
@@ -34,6 +35,7 @@ class FriendsLaundryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+        navigatorKey: navigatorKey,
         title: kAppName,
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),

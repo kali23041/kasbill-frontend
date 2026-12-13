@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import 'data.dart';
+import 'push.dart';
 
 /// Sign-in for customers: Google, or an email and password. The customer's
 /// profile is customers/{email}.
@@ -109,6 +110,7 @@ class Session {
   }
 
   static Future<void> signOut() async {
+    await Push.forget();
     await _google.signOut().catchError((_) => null);
     await _auth.signOut();
   }
@@ -119,6 +121,7 @@ class Session {
     final u = user;
     final id = email;
     if (u == null || id == null) return;
+    await Push.forget();
     await Api.customerDoc(id).delete();
     await u.delete();
     await _google.signOut().catchError((_) => null);

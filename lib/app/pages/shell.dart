@@ -5,6 +5,7 @@ import '../../theme.dart';
 import '../data.dart';
 import '../location.dart';
 import '../motion.dart';
+import '../push.dart';
 import '../root.dart';
 import 'home_page.dart';
 import 'orders_page.dart';
@@ -72,7 +73,10 @@ class _ShellState extends State<Shell> {
     if (me.email != _email) {
       _email = me.email;
       _orders = Api.orders(me.email);
-      _locate(me);
+      // One question at a time: where they are, then notifications.
+      _locate(me).whenComplete(() {
+        if (mounted) Push.start(me);
+      });
     }
   }
 

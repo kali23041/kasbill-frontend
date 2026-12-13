@@ -21,6 +21,9 @@ dependencies:
   # customers sign in here and their orders go to the shop's pickups.
   firebase_auth: ^4.17.9
   cloud_firestore: ^4.15.4
+  # Order updates and shop messages, also when the app is closed.
+  firebase_messaging: ^14.9.4
+  flutter_local_notifications: ^18.0.1
   google_sign_in: ">=6.2.1 <6.3.0"
   url_launcher: ^6.3.1
 
