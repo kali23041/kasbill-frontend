@@ -7,6 +7,7 @@ import '../data.dart';
 import '../location.dart';
 import '../motion.dart';
 import '../root.dart';
+import '../service_art.dart';
 import '../session.dart';
 import '../ui.dart';
 import 'order_page.dart';
@@ -564,14 +565,15 @@ class _ServiceRow extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: s.color.withValues(alpha: .1),
-                  borderRadius: BorderRadius.circular(14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  'assets/services/${serviceArtwork(s)}.webp',
+                  width: 42,
+                  height: 42,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
                 ),
-                child: Icon(s.iconData, color: s.color, size: 22),
               ),
               const Spacer(),
               AnimatedContainer(

@@ -9,6 +9,7 @@ import '../../widgets/common.dart';
 import '../data.dart';
 import '../motion.dart';
 import '../root.dart';
+import '../service_art.dart';
 import '../ui.dart';
 import 'book_page.dart';
 import 'order_page.dart';
@@ -507,22 +508,22 @@ class _BannersState extends State<_Banners> {
 
   static const _slides = [
     (
-      'Free pickup & delivery',
-      'From your door to the shop, and back again.',
-      PhosphorIconsFill.moped,
-      [Color(0xFF0768AA), Color(0xFF0768AA)],
+      title: 'Free pickup & delivery',
+      detail: 'From your door to the shop, and back again.',
+      artwork: 'pickup',
+      color: Color(0xFF0768AA),
     ),
     (
-      'Pay after the bill',
-      'Clothes are counted at pickup. No fixed price, no surprises.',
-      PhosphorIconsFill.receipt,
-      [Color(0xFF1B212C), Color(0xFF1B212C)],
+      title: 'Pay after the bill',
+      detail: 'Clothes are counted at pickup. No fixed price, no surprises.',
+      artwork: 'payment',
+      color: Color(0xFF1B212C),
     ),
     (
-      'Track every step',
-      'Picked up, cleaning, ready, on the way. All live.',
-      PhosphorIconsFill.mapTrifold,
-      [Color(0xFF13734A), Color(0xFF13734A)],
+      title: 'Track every step',
+      detail: 'Picked up, cleaning, ready, on the way. All live.',
+      artwork: 'tracking',
+      color: Color(0xFF13734A),
     ),
   ];
 
@@ -547,7 +548,7 @@ class _BannersState extends State<_Banners> {
   @override
   Widget build(BuildContext context) => Column(children: [
         SizedBox(
-          height: 112,
+          height: 124,
           child: OverflowBox(
             maxWidth: MediaQuery.sizeOf(context).width,
             child: PageView.builder(
@@ -569,42 +570,60 @@ class _BannersState extends State<_Banners> {
                     margin: const EdgeInsets.symmetric(horizontal: 5),
                     clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
-                      color: s.$4.first,
+                      color: s.color,
                       borderRadius: BorderRadius.circular(Sz.radius),
                     ),
                     child: Stack(children: [
                       Positioned(
-                        right: 18,
+                        right: 0,
                         top: 0,
                         bottom: 0,
-                        child: Center(
-                          child: Container(
-                            width: 48,
-                            height: 48,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .12),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(s.$3, size: 24, color: Colors.white),
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.asset(
+                                'assets/banners/${s.artwork}.webp',
+                                fit: BoxFit.cover,
+                                excludeFromSemantics: true,
+                              ),
+                              DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      s.color,
+                                      s.color.withValues(alpha: 0),
+                                    ],
+                                    stops: const [0, .16],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 14, 80, 14),
+                        padding: const EdgeInsets.fromLTRB(16, 10, 112, 10),
                         child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(s.$1,
+                              Text(s.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: txt(Sz.h2,
                                       w: FontWeight.w700, c: Colors.white)),
                               const SizedBox(height: 4),
-                              Text(s.$2,
-                                  maxLines: 2,
-                                  style: txt(Sz.small,
-                                      w: FontWeight.w500,
-                                      c: Colors.white.withValues(alpha: .85),
-                                      h: 1.4)),
+                              Flexible(
+                                child: Text(s.detail,
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: txt(Sz.small,
+                                        w: FontWeight.w500,
+                                        c: Colors.white.withValues(alpha: .85),
+                                        h: 1.4)),
+                              ),
                             ]),
                       ),
                     ]),
@@ -631,8 +650,7 @@ class _BannersState extends State<_Banners> {
       ]);
 }
 
-/// The shop's services as tiles, three to a row, like Blinkit's
-/// categories.
+/// The shop's services as illustrated booking cards.
 class _ServiceGrid extends StatelessWidget {
   const _ServiceGrid(this.shop);
   final AppShop shop;
@@ -669,24 +687,44 @@ class _ServiceTile extends StatelessWidget {
         onTap: onTap,
         scale: .95,
         child: Container(
-          padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.primarySoft,
             borderRadius: BorderRadius.circular(Sz.radius),
             border: Border.all(color: kHairline),
           ),
-          child: Column(children: [
-            IconTile(s.iconData, color: s.color, size: 44),
-            const SizedBox(height: 8),
-            SizedBox(
-              height: 32,
-              child: Center(
-                child: Text(s.name,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: txt(Sz.small, w: FontWeight.w600, h: 1.2)),
+          child: Stack(children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/services/${serviceArtwork(s)}.webp',
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+                excludeFromSemantics: true,
               ),
+            ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const AspectRatio(aspectRatio: 1.48),
+                Container(
+                  width: double.infinity,
+                  constraints: const BoxConstraints(minHeight: 40),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.fromLTRB(5, 9, 5, 7),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0x40FFFFFF), Color(0xF5FFFFFF)],
+                    ),
+                  ),
+                  child: Text(s.name,
+                      maxLines: 2,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      style: txt(Sz.small, w: FontWeight.w700, h: 1.2)),
+                ),
+              ],
             ),
           ]),
         ),

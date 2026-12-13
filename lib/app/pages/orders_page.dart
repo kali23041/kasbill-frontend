@@ -56,9 +56,9 @@ class _OrdersPageState extends State<OrdersPage> {
                       ? const SkeletonList()
                       : list.isEmpty
                           ? EmptyState(
-                              icon: _past
-                                  ? PhosphorIconsFill.clockCounterClockwise
-                                  : PhosphorIconsFill.basket,
+                              artwork: _past
+                                  ? 'assets/illustrations/past-orders.webp'
+                                  : 'assets/illustrations/active-orders.webp',
                               title:
                                   _past ? 'No past orders' : 'No active orders',
                               body: _past

@@ -216,22 +216,28 @@ class _NavBar extends StatelessWidget {
               child: Pressable(
                 scale: .92,
                 onTap: () => HomePage.book(context),
-                child: Center(
-                  child: Container(
-                    height: 38,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Container(
+                        height: 38,
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const Icon(PhosphorIconsBold.plus,
+                              size: 16, color: Colors.white),
+                          const SizedBox(width: 4),
+                          Text('Book',
+                              style:
+                                  txt(13, w: FontWeight.w700, c: Colors.white)),
+                        ]),
+                      ),
                     ),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(PhosphorIconsBold.plus,
-                          size: 16, color: Colors.white),
-                      const SizedBox(width: 5),
-                      Text('Book',
-                          style:
-                              txt(13.5, w: FontWeight.w700, c: Colors.white)),
-                    ]),
                   ),
                 ),
               ),

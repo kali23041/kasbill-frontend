@@ -62,7 +62,7 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   Widget build(BuildContext context) {
-    final logo = _part(0, .6, Curves.easeOutCubic);
+    final artwork = _part(0, .6);
     final name = _part(.3, .75);
     final tag = _part(.5, 1);
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -73,34 +73,37 @@ class _SplashPageState extends State<SplashPage>
           child: Stack(children: [
             Center(
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                SizedBox(
-                  width: 160,
-                  height: 160,
-                  child: Stack(alignment: Alignment.center, children: [
-                    FadeTransition(
-                      opacity: logo,
-                      child: ScaleTransition(
-                        scale: Tween(begin: .86, end: 1.0).animate(logo),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(40),
-                          ),
-                          child: const Logo(size: 124, ring: true),
-                        ),
-                      ),
+                FadeTransition(
+                  opacity: artwork,
+                  child: ScaleTransition(
+                    scale: Tween(begin: .86, end: 1.0).animate(artwork),
+                    child: Image.asset(
+                      'assets/illustrations/splash.webp',
+                      width: 250,
+                      height: 250,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
                     ),
-                  ]),
+                  ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 8),
                 FadeTransition(
                   opacity: name,
                   child: SlideTransition(
                     position:
                         Tween(begin: const Offset(0, .4), end: Offset.zero)
                             .animate(name),
-                    child: Text(kAppName,
-                        style: display(34,
-                            w: FontWeight.w800, c: Colors.white, ls: -.8)),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 10,
+                      children: [
+                        const Logo(size: 36, ring: true),
+                        Text(kAppName,
+                            style: display(34,
+                                w: FontWeight.w800, c: Colors.white, ls: -.8)),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -140,52 +143,20 @@ class _SplashPageState extends State<SplashPage>
 }
 
 class _Step {
-  const _Step(
-      this.icon, this.color, this.title, this.accent, this.body, this.chips);
-  final IconData icon;
-  final Color color;
+  const _Step(this.artwork, this.title, this.accent, this.body);
+  final String artwork;
   final String title;
   final String accent;
   final String body;
-
-  /// Little cards floating around the picture.
-  final List<(IconData, String)> chips;
 }
 
 const _steps = [
-  _Step(
-      PhosphorIconsFill.washingMachine,
-      AppColors.primary,
-      'Laundry, done',
-      'the easy way',
-      'Wash, iron and dry clean from your Friends Laundry shop, booked in a few taps.',
-      [
-        (PhosphorIconsFill.tShirt, 'Wash & Iron'),
-        (PhosphorIconsFill.coatHanger, 'Dry Clean'),
-        (PhosphorIconsFill.sparkle, 'Fresh')
-      ]),
-  _Step(
-      PhosphorIconsFill.moped,
-      AppColors.orange,
-      'We pick up,',
-      'you relax',
-      'Choose a time. A delivery boy comes to your door, takes the clothes and brings them back.',
-      [
-        (PhosphorIconsFill.clock, '9 AM – 11 AM'),
-        (PhosphorIconsFill.mapPin, 'At your door'),
-        (PhosphorIconsFill.handbag, '2 bags')
-      ]),
-  _Step(
-      PhosphorIconsFill.receipt,
-      AppColors.green,
-      'Live tracking,',
-      'clear bills',
-      'Follow every step and see the bill the moment it is made. Pay when your clothes are ready.',
-      [
-        (PhosphorIconsFill.checkCircle, 'Picked up'),
-        (PhosphorIconsFill.currencyInr, 'Bill ready'),
-        (PhosphorIconsFill.truck, 'On the way')
-      ]),
+  _Step('laundry', 'Laundry, done', 'the easy way',
+      'Wash, iron and dry clean from your Friends Laundry shop, booked in a few taps.'),
+  _Step('pickup', 'We pick up,', 'you relax',
+      'Choose a time. A delivery boy comes to your door, takes the clothes and brings them back.'),
+  _Step('tracking', 'Live tracking,', 'clear bills',
+      'Follow every step and see the bill the moment it is made. Pay when your clothes are ready.'),
 ];
 
 class OnboardingPage extends StatefulWidget {
@@ -257,10 +228,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   child: Row(children: [
                     const Logo(size: 38, ring: true),
                     const SizedBox(width: 10),
-                    Text(kAppName,
-                        style:
-                            display(18, w: FontWeight.w800, c: Colors.white)),
-                    const Spacer(),
+                    Expanded(
+                      child: Text(kAppName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              display(18, w: FontWeight.w800, c: Colors.white)),
+                    ),
                     AnimatedOpacity(
                       opacity: last ? 0 : 1,
                       duration: const Duration(milliseconds: 200),
@@ -343,21 +317,26 @@ class _Words extends StatelessWidget {
   final _Step s;
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(s.title,
-              style: display(31, w: FontWeight.w800, h: 1.1, ls: -.8)),
-          Text(s.accent,
-              style: display(31,
-                  w: FontWeight.w800, c: AppColors.primary, h: 1.15, ls: -.8)),
-          const SizedBox(height: 12),
-          Text(s.body, style: txt(15, c: AppColors.body, h: 1.55)),
-        ],
+  Widget build(BuildContext context) => SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.title,
+                style: display(31, w: FontWeight.w800, h: 1.1, ls: -.8)),
+            Text(s.accent,
+                style: display(31,
+                    w: FontWeight.w800,
+                    c: AppColors.primary,
+                    h: 1.15,
+                    ls: -.8)),
+            const SizedBox(height: 12),
+            Text(s.body, style: txt(15, c: AppColors.body, h: 1.55)),
+          ],
+        ),
       );
 }
 
-/// The picture of a step: one big icon card, moving with the swipe.
+/// The illustration fades as its onboarding page moves out of view.
 class _Art extends StatelessWidget {
   const _Art(this.s, {required this.shift, required this.top});
   final _Step s;
@@ -366,47 +345,18 @@ class _Art extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.only(top: top + 54, bottom: 16),
-        child: LayoutBuilder(builder: (context, box) {
-          final size = (box.maxHeight * .62).clamp(120.0, 220.0);
-          return Center(
-            child: Opacity(
-              opacity: (1 - shift.abs() * 1.2).clamp(0.0, 1.0),
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(size * .28),
-                ),
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: size * .42,
-                        height: size * .42,
-                        decoration: BoxDecoration(
-                          color: s.color.withValues(alpha: .1),
-                          borderRadius: BorderRadius.circular(size * .14),
-                        ),
-                        child: Icon(s.icon, size: size * .22, color: s.color),
-                      ),
-                      SizedBox(height: size * .08),
-                      for (final c in s.chips.take(2))
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Icon(c.$1, size: 13, color: AppColors.faint),
-                            const SizedBox(width: 5),
-                            Text(c.$2,
-                                style: txt(12,
-                                    w: FontWeight.w600, c: AppColors.body)),
-                          ]),
-                        ),
-                    ]),
-              ),
+        padding: EdgeInsets.fromLTRB(18, top + 54, 18, 12),
+        child: Center(
+          child: Opacity(
+            opacity: (1 - shift.abs() * 1.2).clamp(0.0, 1.0),
+            child: Image.asset(
+              'assets/illustrations/${s.artwork}.webp',
+              width: 340,
+              height: 340,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
             ),
-          );
-        }),
+          ),
+        ),
       );
 }

@@ -540,12 +540,15 @@ class QtyStepper extends StatelessWidget {
 class EmptyState extends StatelessWidget {
   const EmptyState(
       {super.key,
-      required this.icon,
+      this.icon,
+      this.artwork,
       required this.title,
       required this.body,
       this.action,
-      this.onAction});
-  final IconData icon;
+      this.onAction})
+      : assert(icon != null || artwork != null);
+  final IconData? icon;
+  final String? artwork;
   final String title;
   final String body;
   final String? action;
@@ -557,16 +560,25 @@ class EmptyState extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: Reveal(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(
-                width: 76,
-                height: 76,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: kHairline),
+              if (artwork case final image?)
+                Image.asset(
+                  image,
+                  width: 148,
+                  height: 148,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                )
+              else
+                Container(
+                  width: 76,
+                  height: 76,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: kHairline),
+                  ),
+                  child: Icon(icon, size: 32, color: AppColors.primary),
                 ),
-                child: Icon(icon, size: 32, color: AppColors.primary),
-              ),
               const SizedBox(height: 16),
               Text(title,
                   textAlign: TextAlign.center,
